@@ -1,2 +1,45 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Normalize line endings for text files
+* text=auto eol=lf
+
+# Ensure HTML, CSS, JS always use LF (helpful across OSes)
+*.html text
+*.htm  text
+*.css  text
+*.js   text
+*.json text
+*.md   text
+*.yml  text
+*.yaml text
+
+# Treat common binary files as binary (no CRLF conversion)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.mp4 binary
+*.mp3 binary
+
+# Tell GitHub Linguist how to classify some files (optional)
+README.* linguist-documentation=true
+*.html linguist-language=HTML
+*.css  linguist-language=CSS
+*.js   linguist-language=JavaScript
+
+# Prevent generated build artifacts from being included in some exports
+dist/** export-ignore
+build/** export-ignore
+node_modules/** export-ignore
+
+# Mark certain files as linguist-vendored if they are dependencies
+vendor/** linguist-vendored
+
+# End of file
+
